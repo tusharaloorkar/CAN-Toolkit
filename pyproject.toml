@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "can-toolkit"
+version = "0.1.0"
+description = "SocketCAN logging, DBC decoding, replay, and virtual ECU simulation toolkit"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Tushar Aloorkar" }]
+dependencies = [
+    "python-can>=4.3",
+    "cantools>=39.4",
+    "click>=8.1",
+    "PyYAML>=6.0",
+    "msgpack>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+cantoolkit = "can_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

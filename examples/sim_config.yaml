@@ -1,0 +1,36 @@
+# Virtual ECU config: broadcasts two DBC-encoded messages with synthetic
+# but plausible signal behavior, for exercising the decoder/logger without
+# real hardware.
+dbc: example.dbc
+
+messages:
+  - name: EngineData
+    cycle_ms: 100
+    signals:
+      EngineRPM:
+        type: sine
+        amplitude: 1500
+        period_s: 8
+        offset: 2500
+      VehicleSpeed:
+        type: ramp
+        rate_per_s: 5
+        minimum: 0
+        maximum: 120
+      CoolantTemp:
+        type: random_walk
+        minimum: 75
+        maximum: 95
+        step: 0.5
+
+  - name: BrakeStatus
+    cycle_ms: 50
+    signals:
+      BrakePressure:
+        type: random_walk
+        minimum: 0
+        maximum: 100
+        step: 5
+      BrakeActive:
+        type: constant
+        value: 0
