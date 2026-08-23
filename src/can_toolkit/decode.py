@@ -20,7 +20,9 @@ def decode_frame(db: Database, frame: can.Message) -> Optional[tuple[str, dict]]
     the database, or the payload doesn't match the message's layout.
     """
     try:
-        message = db.get_message_by_frame_id(frame.arbitration_id)
+        message = db.get_message_by_frame_id(
+            frame.arbitration_id, force_extended_id=frame.is_extended_id
+        )
     except KeyError:
         return None
     try:
